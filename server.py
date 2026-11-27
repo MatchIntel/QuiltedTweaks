@@ -363,10 +363,16 @@ def handler_for(app):
 
         def do_GET(self):
             path = urlsplit(self.path).path
-            if path in ("/", "/index.html"):
-                raw = (ROOT / "index.html").read_bytes()
+            if path in ("/", "/index.html", "/assets/quilted-ultimate-macro.png"):
+                if path == "/assets/quilted-ultimate-macro.png":
+                    file = ROOT / "assets" / "quilted-ultimate-macro.png"
+                    content_type = "image/png"
+                else:
+                    file = ROOT / "index.html"
+                    content_type = "text/html; charset=utf-8"
+                raw = file.read_bytes()
                 self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Type", content_type)
                 self.send_header("Cache-Control", "no-cache")
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
